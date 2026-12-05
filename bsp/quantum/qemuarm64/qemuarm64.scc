@@ -10,8 +10,8 @@ define KARCH arm64
 include ktypes/standard/standard.scc
 branch standard
 
-# 自有基础配置（完整 defconfig）与增量 fragment
-kconf hardware bsp/quantum/qemuarm64/qemuarm64.defconfig
+# 基础配置由 recipe 的 SRC_URI (file://qemuarm64.defconfig) 提供；
+# 这里只引入增量 fragment，避免重复合并。
 kconf hardware bsp/quantum/qemuarm64/external_config.cfg
 
 # 复用官方 qemuarm64 硬件基础配置
