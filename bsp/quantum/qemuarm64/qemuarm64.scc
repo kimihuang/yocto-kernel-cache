@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Quantum 自有 qemuarm64 BSP 入口
+# 基线参考官方 bsp/qemuarm64/qemuarm64-standard.scc，
+# 但使用独立 KMACHINE 避免与官方 BSP 冲突。
+
+define KMACHINE quantum-qemuarm64
+define KTYPE standard
+define KARCH arm64
+
+include ktypes/standard/standard.scc
+branch standard
+
+# 自有基础配置（完整 defconfig）与增量 fragment
+kconf hardware bsp/quantum/qemuarm64/qemuarm64.defconfig
+kconf hardware bsp/quantum/qemuarm64/external_config.cfg
+
+# 复用官方 qemuarm64 硬件基础配置
+include bsp/qemuarm64/qemuarm64.scc
