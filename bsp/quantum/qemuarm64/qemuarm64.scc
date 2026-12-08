@@ -7,12 +7,16 @@ define KMACHINE quantum-qemuarm64
 define KTYPE standard
 define KARCH arm64
 
-include ktypes/standard/standard.scc
+# 使用 nocfg：只保留 standard 的 feature 定义，不合并 standard.cfg 及
+# 其串联的大量 feature cfg（kgdb/lttng/ftrace/bpf/btrfs/netfilter...），
+# 避免覆盖 qemuarm64_defconfig 的精简基线，显著减少编译量。
+include ktypes/standard/standard.scc nocfg
 branch standard
 
-# 基础配置由 recipe 的 SRC_URI (file://qemuarm64.defconfig) 提供；
-# 这里只引入增量 fragment，避免重复合并。
+# 基础配置由 recipe 的 SRC_URI (file://qemuarm64_defconfig) 提供；
+# 这里只保留本工程增量 fragment，避免重复合并。
 kconf hardware bsp/quantum/qemuarm64/external_config.cfg
 
-# 复用官方 qemuarm64 硬件基础配置
-include bsp/qemuarm64/qemuarm64.scc
+# 官方 qemuarm64.scc 的 qemuarm64.cfg/gfx/usb/pci/net/virtio/mdio 等配置
+# 已由 qemuarm64_defconfig 覆盖或本工程不需要，故不再 include。
+# 若启动验证发现缺失硬件能力，按需在 external_config.cfg 中最小补充。
